@@ -1,0 +1,38 @@
+# === Python Caches & Environments ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+
+# === Astral 'uv' Package Manager ===
+# Block the local virtual environment directory
+.venv/
+
+# === Docker Configuration & Volumes ===
+# Block local database storage if it is ever mounted directly locally
+.docker/
+*postgres_data/
+*seaweed_data/
+
+# === Secrets & Environment Files ===
+# Never commit your .env file containing private passwords or keys!
+.env
+.env.local
+
+# === Windows OS Files ===
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# === IDEs and Text Editors ===
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
