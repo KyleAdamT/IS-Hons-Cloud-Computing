@@ -1,0 +1,38 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/equipment_db
+      - S3_ENDPOINT_URL=http://seaweedfs:8333
+    depends_on:
+      - db
+      - seaweedfs
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: equipment_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    ports:
+      - "9333:9333"
+      - "8333:8333"
+      - "8014:8014"
+    command: 'server -s3 -filer'
+    volumes:
+      - seaweed_data:/data
+
+volumes:
+  postgres_data:
+  seaweed_data:
