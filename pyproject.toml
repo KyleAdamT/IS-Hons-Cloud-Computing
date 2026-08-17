@@ -1,7 +1,12 @@
 [project]
 name = "ia-group-project"
 version = "0.1.0"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
-    "fastapi[standard]>=0.141.1",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.28.0",
+    "sqlalchemy>=2.0.52",
+    "psycopg2-binary>=2.9.12",
+    "boto3>=1.43.72",
+    "pydantic-settings>=2.2.0",
 ]
