@@ -25,15 +25,15 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-seaweedfs:
-  image: chrislusf/seaweedfs:latest
-  ports:
-    - "9333:9333"   # Master
-    - "8333:8333"   # S3 API
-    - "8888:8888"   # Filer Web UI (change this line)
-  command: 'server -s3 -filer'
-  volumes:
-    - seaweed_data:/data
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    ports:
+      - "9333:9333"
+      - "8333:8333"
+      - "8888:8888"
+    command: 'server -s3 -filer'
+    volumes:
+      - seaweed_data:/data
 
 volumes:
   postgres_data:
