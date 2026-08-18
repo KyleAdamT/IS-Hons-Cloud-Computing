@@ -1,7 +1,17 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.database import Base, engine
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # load database modles on startup and create tables if they don't exist
+    Base.metadata.create_all(bind=engine)
+    yield
+    # shutdowb
+
+app = FastAPI(lifespan=lifespan)
 
 @app.get("/")
 def read_root():
