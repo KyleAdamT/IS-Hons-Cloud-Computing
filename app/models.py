@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from sqlalchemy import Integer, String, Float, DateTime
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 
 class Equipment(Base):  # Inherits from Base defined in database.py
