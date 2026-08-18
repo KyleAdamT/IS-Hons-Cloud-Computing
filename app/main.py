@@ -4,7 +4,7 @@ from fastapi import Depends, FastAPI, status
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
-from app.models import Equipment
+from app.models import Equipment, Booking, Document
 from app.schemas import EquipmentCreate, EquipmentRead, EquipmentUpdate
 
 @asynccontextmanager
