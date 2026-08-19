@@ -13,7 +13,7 @@ from app.schemas import EquipmentCreate, EquipmentRead, EquipmentUpdate, Booking
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # load database modles on startup and create tables if they don't exist
+    # load database modles on startup and create tables if they don't exist.
     Base.metadata.create_all(bind=engine)
     yield
     # shutdowb
