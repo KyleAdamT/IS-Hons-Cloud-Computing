@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db, s3_client, BUCKET_NAME, ensure_bucket_exists
 from app.models import Equipment, Booking, Document
-from app.schemas import EquipmentCreate, EquipmentRead, EquipmentUpdate, BookingCreate, BookingRead, BookingUpdate, DocumentCreate, DocumentRead
+from app.schemas import EquipmentCreate, EquipmentRead, EquipmentUpdate, BookingCreate, BookingRead, BookingUpdate, DocumentCreate, DocumentRead, DocumentUpdate
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -186,6 +186,30 @@ def list_bookings(
     # Return every booking currently in the table
     return db.query(Booking).all()
 
+# PUT /bookings/{booking_id} - update bookings
+@app.put("/bookings/{booking_id}", response_model=BookingRead)
+def update_booking(
+    booking_id: int,
+    payload: BookingUpdate,
+    db: Session = Depends(get_db)):
+    # Find the equipment
+    booking = db.query(Booking).filter(Booking.bookingID == booking_id).first()
+    # If not found, return 404
+    if not booking:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Booking {booking_id} not found"
+        )
+    # model_dump(exclude_unset=True) only returns fields the user actually provided
+    # For example, if they only sent {"quantity": 5}, this only returns that
+    # Then setattr() sets each attribute on the booking object
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(booking, field, value)
+    # Save changes
+    db.commit()
+    # Refresh to get the latest data from database
+    db.refresh(booking)
+    return booking
 
 # DELETE /bookings/{booking_id} - cancel a booking
 @app.delete(
@@ -295,3 +319,51 @@ def download_document(
         media_type=document.content_type,
         headers={"Content-Disposition": f'attachment; filename="{document.file_name}"'},
     )
+
+# PUT /documents/{document_id} - update documents
+@app.put("/documents/{document_id}", response_model=DocumentRead)
+def update_document(
+    document_id: int,
+    payload: DocumentUpdate,
+    db: Session = Depends(get_db)):
+    # Find the equipment
+    document = db.query(Document).filter(Document.id == document_id).first()
+    # If not found, return 404
+    if not document:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Document {document_id} not found"
+        )
+    # model_dump(exclude_unset=True) only returns fields the user actually provided
+    # For example, if they only sent {"quantity": 5}, this only returns that
+    # Then setattr() sets each attribute on the document object
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(document, field, value)
+    # Save changes
+    db.commit()
+    # Refresh to get the latest data from database
+    db.refresh(document)
+    return document
+
+# DELETE /documens/{document_id} - delete a stored document
+@app.delete(
+    "/documents/{document_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_document(
+    document_id: int,
+    db: Session = Depends(get_db)):
+    # Find the document
+    document = db.query(Document).filter(Document.id == document_id).first()
+    # If not found, return 404
+    if not document:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Document {document_id} not found"
+        )
+    # Delete it from the session
+    db.delete(document)
+    # Commit to database
+    db.commit()
+    # Return None (status 204 means "No Content")
+    return None
