@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Sony Alpha A7 III Camera",
+    "category": "Camera",
+    "quantity": 4,
+    "status": "available",
+    "location": "Media Lab - Shelf A1",
+    "purchase_cost": 24999.99
+  },
+  {
+    "name": "Canon EOS R6 Camera",
+    "category": "Camera",
+    "quantity": 2,
+    "status": "available",
+    "location": "Media Lab - Shelf A2",
+    "purchase_cost": 31999.99
+  },
+  {
+    "name": "DJI Mavic 3 Drone",
+    "category": "Drone",
+    "quantity": 2,
+    "status": "available",
+    "location": "Equipment Store - Cabinet B1",
+    "purchase_cost": 28999.00
+  },
+  {
+    "name": "Manfrotto Video Tripod",
+    "category": "Tripod",
+    "quantity": 6,
+    "status": "available",
+    "location": "Equipment Store - Rack C1",
+    "purchase_cost": 5499.50
+  },
+  {
+    "name": "Rode Wireless GO II Microphone",
+    "category": "Audio",
+    "quantity": 5,
+    "status": "available",
+    "location": "Audio Room - Drawer D2",
+    "purchase_cost": 6999.00
+  },
+  {
+    "name": "Zoom H6 Audio Recorder",
+    "category": "Audio",
+    "quantity": 3,
+    "status": "maintenance",
+    "location": "Audio Room - Workbench",
+    "purchase_cost": 7499.99
+  },
+  {
+    "name": "Aputure 120D II LED Light",
+    "category": "Lighting",
+    "quantity": 4,
+    "status": "available",
+    "location": "Studio - Lighting Rack 1",
+    "purchase_cost": 11999.00
+  },
+  {
+    "name": "Godox SL-60W LED Light",
+    "category": "Lighting",
+    "quantity": 8,
+    "status": "available",
+    "location": "Studio - Lighting Rack 2",
+    "purchase_cost": 2499.99
+  },
+  {
+    "name": "Dell Precision Mobile Workstation",
+    "category": "Computer",
+    "quantity": 3,
+    "status": "available",
+    "location": "Computer Lab - Locker 5",
+    "purchase_cost": 27999.00
+  },
+  {
+    "name": "Blackmagic ATEM Mini Pro",
+    "category": "Streaming",
+    "quantity": 1,
+    "status": "reserved",
+    "location": "Broadcast Room - Cabinet E1",
+    "purchase_cost": 8999.00
+  },
+  {
+    "name": "Green Screen Backdrop",
+    "category": "Studio Equipment",
+    "quantity": 2,
+    "status": "available",
+    "location": "Studio - Storage Area",
+    "purchase_cost": 1799.95
+  },
+  {
+    "name": "Portable SSD 2TB",
+    "category": "Storage",
+    "quantity": 10,
+    "status": "available",
+    "location": "Equipment Store - Drawer F3",
+    "purchase_cost": 3299.00
+  }
+]

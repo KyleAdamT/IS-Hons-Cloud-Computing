@@ -1,0 +1,58 @@
+[
+  {
+    "equipment_id": 2,
+    "file_name": "sony-alpha-a7iii-user-manual.pdf",
+    "content_type": "application/pdf",
+    "file_size": 2457600,
+    "storage_key": "2/dummy-sony-alpha-a7iii-user-manual.pdf"
+  },
+  {
+    "equipment_id": 3,
+    "file_name": "canon-eos-r6-maintenance-guide.pdf",
+    "content_type": "application/pdf",
+    "file_size": 1835000,
+    "storage_key": "3/dummy-canon-eos-r6-maintenance-guide.pdf"
+  },
+  {
+    "equipment_id": 4,
+    "file_name": "dji-mavic-3-safety-checklist.pdf",
+    "content_type": "application/pdf",
+    "file_size": 987000,
+    "storage_key": "4/dummy-dji-mavic-3-safety-checklist.pdf"
+  },
+  {
+    "equipment_id": 5,
+    "file_name": "manfrotto-tripod-instructions.pdf",
+    "content_type": "application/pdf",
+    "file_size": 756000,
+    "storage_key": "5/dummy-manfrotto-tripod-instructions.pdf"
+  },
+  {
+    "equipment_id": 6,
+    "file_name": "rode-wireless-go-ii-quick-start.pdf",
+    "content_type": "application/pdf",
+    "file_size": 1245000,
+    "storage_key": "6/dummy-rode-wireless-go-ii-quick-start.pdf"
+  },
+  {
+    "equipment_id": 7,
+    "file_name": "zoom-h6-service-record.pdf",
+    "content_type": "application/pdf",
+    "file_size": 532000,
+    "storage_key": "7/dummy-zoom-h6-service-record.pdf"
+  },
+  {
+    "equipment_id": 8,
+    "file_name": "aputure-120d-lighting-guide.pdf",
+    "content_type": "application/pdf",
+    "file_size": 2100000,
+    "storage_key": "8/dummy-aputure-120d-lighting-guide.pdf"
+  },
+  {
+    "equipment_id": 9,
+    "file_name": "dell-precision-warranty.pdf",
+    "content_type": "application/pdf",
+    "file_size": 865000,
+    "storage_key": "9/dummy-dell-precision-warranty.pdf"
+  }
+]
