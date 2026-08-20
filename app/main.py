@@ -15,9 +15,10 @@ async def lifespan(app: FastAPI):
     # load database modles on startup and create tables if they don't exist.
     Base.metadata.create_all(bind=engine)
     yield
-    # shutdowb
+    # shutdown
 
 app = FastAPI(lifespan=lifespan)
+
 
 @app.get("/")
 def read_root():

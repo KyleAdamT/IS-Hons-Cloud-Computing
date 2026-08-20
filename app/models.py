@@ -71,13 +71,26 @@ class Booking(Base):  # Inherits from Base defined in database.py
 
 #DOCUMENT TABLE
 
-class Document(Base):
-    __tablename__ = "documents"
+class Document(Base): # Inherits from Base defined in database.py
+    __tablename__ = "documents" # Documents table created in postgres database
 
+    # id: unique identifier, primary key for relational database
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+
+    # equipment_id: foreign key referencing the Equipment table
     equipment_id: Mapped[int] = mapped_column(ForeignKey("equipment.equipID"), nullable=False, index=True)
+
+    #file_name: name of the document file, required string (up to 255 chars)
     file_name: Mapped[str] = mapped_column(String(255), nullable=False)
+
+    #content_type: MIME type of the document file, required string (up to 120 chars)
     content_type: Mapped[str] = mapped_column(String(120), nullable=False)
+
+    #file_size: size of the document file in bytes, required integer (must be >= 0)
     file_size: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    #storage_key: unique key used to store the document in S3, required string (up to 500 chars)
     storage_key: Mapped[str] = mapped_column(String(500), nullable=False, unique=True)
+    
+    #uploaded_at: timestamp when this record was created (auto-set to now)
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
